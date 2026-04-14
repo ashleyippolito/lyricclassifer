@@ -1,0 +1,33 @@
+Song Lyric Sentiment Classifier Report
+=====================================
+
+Dataset Used:
+- lyrics_sentiment_dataset.xlsx (columns: lyric, sentiment)
+
+Classification Task:
+- Predict the sentiment (emotion) of a song lyric line.
+
+Classifier Used:
+- Logistic Regression with TF-IDF features and custom text features (length, punctuation, sentiment lexicon counts, etc.)
+
+Results (Test Set):
+- Accuracy: ~69%
+- Classification Report:
+
+                        precision    recall  f1-score   support
+
+dylan_style_heartbreak       0.00      0.00      0.00         1
+  dylan_style_romantic       0.67      1.00      0.80         8
+dylan_style_small_town       0.00      0.00      0.00         2
+    dylan_style_upbeat       0.00      0.00      0.00         1
+              negative       0.00      0.00      0.00         1
+              positive       0.75      1.00      0.86         3
+
+              accuracy                           0.69        16
+             macro avg       0.24      0.33      0.28        16
+          weighted avg       0.47      0.69      0.56        16
+
+Notes:
+- The classifier performs best on the most frequent class (romantic, positive).
+- Some classes have too few examples for reliable evaluation.
+- The model can be improved with more balanced data and/or advanced models.
